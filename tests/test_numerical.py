@@ -44,7 +44,7 @@ def bs_call(x0, K, mu, sigma, T):
 # 1. Weak convergence order
 #
 # Use high-volatility GBM (mu=0.5, sigma=0.5) at coarse step counts so that
-# the discretization error in E[X_T] dominates Monte Carlo noise.
+# the discretisation error in E[X_T] dominates Monte Carlo noise.
 #
 # Theory (Euler on GBM): E[X_N] = x0*(1+mu*dt)^N, exact = x0*exp(mu*T)
 #   disc_err(N=5)  = 0.0382, disc_err(N=10) = 0.0198, disc_err(N=20) = 0.0101
@@ -354,7 +354,7 @@ def test_bm_paths_are_independent():
                         n_paths=n_paths, n_steps=n_steps, t1=1.0, x0=0.0)
     # Independence of TERMINAL VALUES (not full paths, which are autocorrelated time series)
     terminals = paths[:, -1]  # shape (n_paths,)
-    # Split into two halves and correlate:under independence, r ~ 0
+    # Split into two halves and correlate; under independence, r ~ 0
     half = n_paths // 2
     r = np.corrcoef(terminals[:half], terminals[half:])[0, 1]
     print(f"\nBM terminal half-half correlation: r={r:.4f} (expected ~0)")

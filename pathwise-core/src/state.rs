@@ -8,7 +8,7 @@ use std::ops::{Add, Mul};
 ///
 /// Euler and Milstein ignore `dz`. SRI uses both.
 /// Derivation: dZ = dt*dW - I_{(0,1)}, conditional mean of I_{(0,1)} given dW
-/// is (dt/2)*dW, conditional variance is dt^3/12. Negative sign is correct.
+/// is (dt/2)*dW, conditional variance is dt^3/12. The sign is negative.
 /// Verified: E[dZ]=0, Var[dZ]=dt^3/3, Cov(dW,dZ)=dt^2/2.
 #[derive(Clone, Debug)]
 pub struct Increment<B: Clone> {
@@ -40,7 +40,7 @@ impl<const N: usize> State for nalgebra::SVector<f64, N> {
 ///
 /// # Object safety
 /// This trait is not object-safe because `sample` is generic over `R: Rng`.
-/// All uses are monomorphic — `dyn NoiseIncrement` will not compile.
+/// All uses are monomorphic. `dyn NoiseIncrement` does not compile.
 pub trait NoiseIncrement: Clone + Send + Sync + 'static {
     fn sample<R: Rng>(rng: &mut R, dt: f64) -> Increment<Self>;
 }
@@ -82,12 +82,12 @@ impl<const M: usize> NoiseIncrement for nalgebra::SVector<f64, M> {
 /// Blanket impl for nD diagonal closures: `f(x,t) -> SVector<N>` satisfies
 /// `Diffusion<SVector<N>, SVector<N>>` by element-wise (Hadamard) product.
 ///
-/// Full-matrix processes (Heston, CorrOU) provide concrete struct impls.
+/// Full-matrix processes (Heston, CorrOU) have their own struct impls.
 ///
 /// # Calling convention
 /// Scalar diffusions (`B = f64`) receive `x` by value because `f64: Copy`.
 /// Vector diffusions (`B = SVector<f64, N>`) receive `x` by reference.
-/// Concrete struct impls (e.g. `HestonDiffusion`) use whichever is appropriate for their state type.
+/// Struct impls such as `HestonDiffusion` use whichever suits their state type.
 pub trait Diffusion<S: State, B: NoiseIncrement>: Send + Sync {
     fn apply(&self, x: &S, t: f64, dw: &B) -> S;
 }

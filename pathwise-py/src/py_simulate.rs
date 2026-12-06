@@ -7,7 +7,7 @@ use pyo3::prelude::*;
 use rand::SeedableRng;
 use rand_distr::{Distribution, Normal};
 
-// Same derivation as pathwise_core::rng::splitmix64 — must stay in sync.
+// Same derivation as pathwise_core::rng::splitmix64 and must stay in sync.
 // Local copy because pathwise-core::rng is a private module.
 fn splitmix64(mut x: u64) -> u64 {
     x = x.wrapping_add(0x9e3779b97f4a7c15);
@@ -263,7 +263,7 @@ pub fn simulate<'py>(
                 })
             }
             .map_err(to_py_err)?;
-            // Full-truncation: clip any discretization-induced negative values to 0.
+            // Full-truncation: clip any discretisation-induced negative values to 0.
             // The CIR diffusion clips sqrt(x) to 0 for x < 0, but the stored state
             // may still go slightly negative under Euler. Clip post-step to enforce
             // the non-negativity constraint that holds in continuous time.

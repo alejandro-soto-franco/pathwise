@@ -1,4 +1,4 @@
-//! High-performance SDE simulation library.
+//! SDE simulation library.
 //!
 //! # Quick start
 //!

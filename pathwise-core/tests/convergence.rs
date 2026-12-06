@@ -184,9 +184,9 @@ fn milstein_stronger_than_euler_strong() {
 }
 
 // ---------------------------------------------------------------------------
-// Weak convergence — monotone decrease
+// Weak convergence: monotone decrease
 //
-// Use high-volatility GBM (sigma=0.5) so the discretization error for E[X_T]
+// Use high-volatility GBM (sigma=0.5) so the discretisation error for E[X_T]
 // is large enough to dominate MC noise at coarse step counts.
 // E_disc ≈ x0 * exp(mu*T) * mu^2 * T * dt / 2  (first-order expansion)
 // At dt=0.2 (N=5), sigma=0.5, mu=0.5: E_disc ≈ 0.03  >>  MC noise ≈ 0.009
@@ -553,7 +553,7 @@ fn cir_stays_nonnegative() {
         42,
     )
     .unwrap();
-    // At the Feller boundary the Euler discretization may push values slightly below zero
+    // At the Feller boundary the Euler discretisation may push values slightly below zero
     // even with diffusion clipping. Allow a small numerical tolerance of 1e-3.
     for val in out.iter() {
         if !val.is_nan() {
@@ -572,7 +572,7 @@ fn cir_mean_exact() {
     use pathwise_core::process::markov::cir;
     use pathwise_core::scheme::euler;
     let (kappa, theta, sigma, x0, t1) = (3.0_f64, 0.1, 0.3, 0.5, 1.0);
-    // Feller: 2*3*0.1 = 0.6 > 0.09 -- satisfied
+    // Feller: 2*3*0.1 = 0.6 > 0.09 is satisfied
     let sde = cir(kappa, theta, sigma).unwrap();
     let out = pathwise_core::simulate(
         &sde.drift,

@@ -37,7 +37,7 @@ fn heston_variance_nonnegative() {
     .unwrap();
     // Variance is component index 1.
     // Euler can produce slightly negative variance before the next step's full-truncation clips
-    // it in the diffusion; allow small negative values as documented Euler behavior.
+    // it in the diffusion; allow small negative values as documented Euler behaviour.
     for path in 0..500 {
         for step in 0..=200 {
             let v = out[[path, step, 1]];

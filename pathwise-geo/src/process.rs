@@ -4,7 +4,7 @@ use cartan_core::Manifold;
 /// Brownian motion on a manifold with an explicit diffusion direction.
 ///
 /// Zero drift; `diffusion_gen(x, t)` provides the tangent vector g(x, t).
-/// Directional (1D noise) -- isotropic BM requires a frame field (future work).
+/// Directional (1D noise); isotropic BM needs a frame field.
 pub fn brownian_motion_on_with_diffusion<M, G>(
     manifold: M,
     diffusion_gen: G,
@@ -28,7 +28,7 @@ where
 
 /// Ornstein-Uhlenbeck process on a manifold with caller-supplied diffusion field.
 ///
-/// Drift: `kappa * log_x(mu_point)` -- Riemannian log toward `mu_point`, scaled by `kappa`.
+/// Drift: `kappa * log_x(mu_point)`, the Riemannian log towards `mu_point` scaled by `kappa`.
 /// Returns zero tangent on failure (when x == mu_point or log fails at cut locus).
 pub fn ou_on_with_diffusion<M, G>(
     manifold: M,
@@ -60,7 +60,7 @@ where
     )
 }
 
-/// Placeholder for API compatibility -- panics if the diffusion closure is called.
+/// Placeholder for API compatibility. Panics if the diffusion closure is called.
 /// Use `brownian_motion_on_with_diffusion` instead.
 #[deprecated(note = "Use brownian_motion_on_with_diffusion; generic Manifold has no frame field")]
 #[allow(clippy::type_complexity)]

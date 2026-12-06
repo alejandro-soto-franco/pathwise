@@ -13,7 +13,7 @@ fn sphere_sde() -> ManifoldSDE<
         Sphere::<3>,
         |_x: &SVector<f64, 3>, _t: f64| SVector::zeros(),
         |x: &SVector<f64, 3>, _t: f64| {
-            // Tangent projection of e1 onto sphere at x: e1 - (e1 . x)*x
+            // Tangent projection of e1 onto sphere at x: e1 - (e1 · x)*x
             let e1 = SVector::from([1.0_f64, 0.0, 0.0]);
             e1 - x * x.dot(&e1)
         },

@@ -25,7 +25,7 @@ impl<S: State + NoiseIncrement, D: Drift<S>, G: Diffusion<S, S>> SDE<S, D, G> {
     }
 }
 
-/// Standard Brownian motion: dX = dW
+/// Brownian motion: dX = dW
 ///
 /// # Example
 ///
@@ -98,7 +98,7 @@ pub fn ou(theta: f64, mu: f64, sigma: f64) -> SDE<f64, impl Drift<f64>, impl Dif
 ///
 /// Requires `kappa > 0`, `theta > 0`, `sigma > 0`.
 /// Strict Feller condition: `2*kappa*theta > sigma^2`. Returns `Err(FellerViolation)` if not met.
-/// Simulation clips X to 0.0 when discretization produces negative values (full truncation).
+/// Simulation clips X to 0.0 when discretisation produces negative values (full truncation).
 pub fn cir(
     kappa: f64,
     theta: f64,
@@ -115,7 +115,7 @@ pub fn cir(
     }
     if 2.0 * kappa * theta <= sigma * sigma {
         return Err(crate::error::PathwiseError::FellerViolation(
-            format!("2*kappa*theta = {:.4} <= sigma^2 = {:.4}; boundary is reflecting in continuous time but clipping may introduce bias under discretization",
+            format!("2*kappa*theta = {:.4} <= sigma^2 = {:.4}; boundary is reflecting in continuous time but clipping may introduce bias under discretisation",
                 2.0 * kappa * theta, sigma * sigma)
         ));
     }

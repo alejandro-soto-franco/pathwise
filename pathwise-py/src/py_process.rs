@@ -164,7 +164,7 @@ impl PySDE {
     }
 }
 
-/// Standard Brownian motion: dX = dW
+/// Brownian motion: dX = dW
 #[pyfunction]
 pub fn bm(_py: Python<'_>) -> PySDE {
     PySDE { kind: SDEKind::Bm }

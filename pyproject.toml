@@ -5,7 +5,7 @@ build-backend = "maturin"
 [project]
 name = "pathwise-sde"
 dynamic = ["version"]
-description = "High-performance SDE simulation: Rust core, Python API"
+description = "SDE simulation with a Rust core and a Python API"
 readme = "README.md"
 license = { file = "LICENSE" }
 authors = [{ name = "Alejandro Soto Franco" }]
@@ -29,4 +29,3 @@ manifest-path = "pathwise-py/Cargo.toml"
 features = []
 
 [tool.pyrefly]
-# Enables full Pyrefly type checking; run with `uvc`. See ~/.claude/rules/pyrefly.md

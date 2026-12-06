@@ -5,7 +5,7 @@ use cartan_core::{Manifold, ParallelTransport};
 use pathwise_core::state::{Increment, NoiseIncrement};
 use rand::SeedableRng;
 
-// Same derivation as pathwise_core::rng::splitmix64 — must stay in sync.
+// Same derivation as pathwise_core::rng::splitmix64 and must stay in sync.
 // pathwise-geo cannot take a dependency on pathwise-core::rng (private module),
 // so this is an intentional local copy.
 #[inline]

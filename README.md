@@ -1,6 +1,6 @@
 # pathwise
 
-High-performance SDE simulation toolkit: Rust core, Python API.
+SDE simulation with a Rust core and a Python API.
 
 [![CI](https://github.com/alejandro-soto-franco/pathwise/actions/workflows/ci.yml/badge.svg)](https://github.com/alejandro-soto-franco/pathwise/actions/workflows/ci.yml)
 [![Crates.io](https://img.shields.io/crates/v/pathwise-core.svg)](https://crates.io/crates/pathwise-core)
@@ -10,9 +10,9 @@ High-performance SDE simulation toolkit: Rust core, Python API.
 
 ## Overview
 
-`pathwise` provides composable, high-performance SDE simulation in Python backed by a Rust core. Paths are returned as NumPy arrays with shape `(n_paths, n_steps+1)` for scalar processes and `(n_paths, n_steps+1, N)` for N-dimensional processes. Built-in processes (bm, gbm, ou, cir, heston, corr_ou) execute in parallel via Rayon with the GIL released; custom Python callables run serially.
+`pathwise` simulates SDEs from Python on a Rust core. Paths are NumPy arrays of shape `(n_paths, n_steps+1)` for scalar processes and `(n_paths, n_steps+1, N)` for N-dimensional processes. The built-in processes (bm, gbm, ou, cir, heston, corr_ou) run in parallel under Rayon with the GIL released. Custom Python callables run serially.
 
-**Key differentiator:** `pathwise` ships a Taylor 1.5 (SRI) strong-order 1.5 scheme alongside standard Euler and Milstein, and extends to geodesic SDE simulation on Riemannian manifolds via the `pathwise-geo` crate.
+The schemes are Euler-Maruyama, Milstein and the strong-order 1.5 Taylor scheme (SRI). The `pathwise-geo` crate adds geodesic SDE simulation on Riemannian manifolds.
 
 ## Install
 
@@ -25,9 +25,8 @@ Build from source:
 ```bash
 git clone https://github.com/alejandro-soto-franco/pathwise.git
 cd pathwise
-pip install maturin
-python -m venv .venv && source .venv/bin/activate
-maturin develop
+uv venv && uv pip install maturin
+uv run maturin develop
 ```
 
 ## Quick start
@@ -66,7 +65,7 @@ paths = pw.simulate(
     x0=1.0,
 )
 
-# Cox-Ingersoll-Ross (requires Feller condition: 2*kappa*theta > sigma^2)
+# Cox-Ingersoll-Ross (needs the Feller condition 2*kappa*theta > sigma^2)
 paths = pw.simulate(
     pw.cir(kappa=1.0, theta=0.04, sigma=0.1),
     pw.euler(),
@@ -97,9 +96,9 @@ variance  = paths[:, :, 1]
 
 | Function | SDE | Notes |
 |----------|-----|-------|
-| `pw.bm()` | $dX = dW$ | Standard Brownian motion |
+| `pw.bm()` | $dX = dW$ | Brownian motion |
 | `pw.gbm(mu, sigma)` | $dX = \mu Xdt + \sigma X dW$ | Geometric Brownian motion |
-| `pw.ou(theta, mu, sigma)` | $dX = \theta(\mu - X) dt + \sigmadW$ | Ornstein-Uhlenbeck |
+| `pw.ou(theta, mu, sigma)` | $dX = \theta(\mu - X) dt + \sigma\,dW$ | Ornstein-Uhlenbeck |
 | `pw.cir(kappa, theta, sigma)` | $dX = \kappa(\theta - X) dt + \sigma\sqrt{X}dW$ | Cox-Ingersoll-Ross; raises `ValueError` if Feller violated |
 | `pw.heston(mu, kappa, theta, xi, rho)` | coupled log-price + CIR variance | Returns `(n_paths, n_steps+1, 2)` array |
 | `pw.corr_ou(theta, mu_vec, sigma_flat)` | N-dim correlated OU | `mu_vec`: list of length N; `sigma_flat`: flattened N×N covariance; Python bindings: N=2 only |
@@ -125,7 +124,7 @@ pw.simulate(
     x0=0.0,        # initial value (float)
                    #   for Heston: x0 = log(S0); initial variance = theta
     t0=0.0,        # start time (float)
-    device="cpu",  # "cpu" only in v0.2
+    device="cpu",  # "cpu" is the only device in v0.2
 ) -> np.ndarray
 # Scalar SDE: shape (n_paths, n_steps + 1)
 # N-dim SDE:  shape (n_paths, n_steps + 1, N)
@@ -134,8 +133,8 @@ pw.simulate(
 
 **Parameter notes:**
 
-- `x0` for Heston is `log(S0)`, not `S0`. To simulate starting from price 100, pass `x0=math.log(100)`.
-- `sigma_flat` for `corr_ou` is the covariance matrix (not correlation) laid out in row-major order. For N=2 pass `[var1, cov12, cov12, var2]`.
+- `x0` for Heston is `log(S0)`. To start from price 100, pass `x0=math.log(100)`.
+- `sigma_flat` for `corr_ou` is the covariance matrix in row-major order. For N=2 pass `[var1, cov12, cov12, var2]`.
 - SRI raises `ValueError` if used with `heston` or `corr_ou`.
 - CIR raises `ValueError` (message contains "Feller") if `2 * kappa * theta <= sigma ** 2`.
 
@@ -149,17 +148,17 @@ pw.ConvergenceError      # raised on inference failures (future versions)
 
 ## Numerical validation
 
-The test suite verifies convergence orders against analytic benchmarks:
+The test suite checks convergence orders against analytic benchmarks:
 
-- Euler strong order measured at 0.49 (expected $\tfrac{1}{2}$) on GBM via common-noise regression
-- Milstein strong order measured at 0.98 (expected $1$) on GBM
-- SRI strong order measured at ~1.5 (expected $\tfrac{3}{2}$) on GBM
+- Euler strong order is 0.49 on GBM by common-noise regression (theory $\tfrac{1}{2}$)
+- Milstein strong order is 0.98 on GBM (theory $1$)
+- SRI strong order is about 1.5 on GBM (theory $\tfrac{3}{2}$)
 - GBM mean/variance match $\mathbb{E}[X_T] = x_0 e^{\mu T}$ and the exact second moment formula
 - OU conditional moments match analytic formulas
-- CIR non-negativity verified; moments checked against closed-form
+- CIR paths are non-negative and match the closed-form moments
 - BM increments pass Kolmogorov-Smirnov normality test ($\mathcal{N}(0, \Delta t)$)
 - BM quadratic variation converges to $T$
-- GBM log-normality verified via KS test on $\log X_T$
+- $\log X_T$ of GBM passes a KS test for normality
 - European call price matches Black-Scholes within 1%
 
 Run the full suite:
@@ -172,7 +171,7 @@ pytest tests/                          # Python API and numerical tests
 
 ## pathwise-geo (Rust only)
 
-`pathwise-geo` is a companion crate for geodesic SDE simulation on Riemannian manifolds, backed by the [cartan](https://github.com/alejandro-soto-franco/cartan) geometry library.
+`pathwise-geo` simulates geodesic SDEs on Riemannian manifolds using the [cartan](https://github.com/alejandro-soto-franco/cartan) geometry library.
 
 **Supported manifolds:** $S^n$ (hypersphere), $SO(n)$ (rotation group), $SPD(n)$ (symmetric positive-definite matrices).
 
@@ -185,7 +184,7 @@ Add to your `Cargo.toml`:
 pathwise-geo = "0.2"
 ```
 
-Python bindings for `pathwise-geo` are planned for v0.3. See the [crate docs](https://docs.rs/pathwise-geo) for the Rust API.
+Python bindings for `pathwise-geo` are planned for v0.3. The Rust API is in the [crate docs](https://docs.rs/pathwise-geo).
 
 ## Roadmap
 
