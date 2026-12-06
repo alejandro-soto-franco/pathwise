@@ -8,10 +8,10 @@ Changes to pathwise by release.
 
 ### Added
 
-- **SRI scheme** (`pathwise::sri()`): strong-order 1.5 Stochastic Runge-Kutta (Kloeden-Platen Taylor 1.5) for scalar SDEs. Its strong error is lower than Milstein at the same step count for smooth diffusion coefficients.
-- **CIR process** (`pathwise::cir(kappa, theta, sigma)`): Cox-Ingersoll-Ross mean-reverting positive process. Requires the strict Feller condition `2*kappa*theta > sigma^2` and raises `ValueError` otherwise. Full truncation keeps paths non-negative.
+- **SRI scheme** (`pathwise::sri()`): strong-order 1.5 Stochastic Runge–Kutta (Kloeden–Platen Taylor 1.5) for scalar SDEs. Its strong error is lower than Milstein at the same step count for smooth diffusion coefficients.
+- **CIR process** (`pathwise::cir(kappa, theta, sigma)`): Cox–Ingersoll–Ross mean-reverting positive process. Requires the strict Feller condition `2*kappa*theta > sigma^2` and raises `ValueError` otherwise. Full truncation keeps paths non-negative.
 - **Heston stochastic volatility** (`pathwise::heston(mu, kappa, theta, xi, rho)`): correlated log-price/variance system. Returns `(n_paths, n_steps+1, 2)` array where `[:, :, 0]` is log-price and `[:, :, 1]` is variance.
-- **Correlated OU** (`pathwise::corr_ou(theta, mu, sigma_flat)`): N-dimensional Ornstein-Uhlenbeck with full covariance matrix. Python bindings support N=2. Higher dimensions use the Rust API (`pathwise_core::corr_ou`).
+- **Correlated OU** (`pathwise::corr_ou(theta, mu, sigma_flat)`): N-dimensional Ornstein–Uhlenbeck with full covariance matrix. Python bindings support N=2. Higher dimensions use the Rust API (`pathwise_core::corr_ou`).
 - **`pathwise-geo` crate**: SDE simulation on Riemannian manifolds using [cartan](https://github.com/alejandro-soto-franco/cartan). Contains the `GeodesicEuler`, `GeodesicMilstein` and `GeodesicSRI` schemes and `manifold_simulate` for SDEs on S^n, SO(n) and SPD(n). Python bindings are planned for v0.3.
 - **`simulate_nd`**: multi-dimensional simulation returning `Array3<f64>` of shape `(n_paths, n_steps+1, N)`.
 - **`MilsteinNd`**: diagonal Levy area correction for nD SDEs.
@@ -33,4 +33,4 @@ Initial release.
 - `pathwise-core`: `EulerMaruyama`, `Milstein` schemes; `bm`, `gbm`, `ou` processes; `simulate` returning `Array2<f64>`.
 - `pathwise-py`: Python bindings via PyO3; `euler()`, `milstein()`, `bm()`, `gbm()`, `ou()`, `sde()`, `simulate()`.
 - Parallel CPU simulation via Rayon for built-in processes; GIL-bound serial path for custom Python callables.
-- Statistical tests for convergence orders, BM/GBM/OU moments and Black-Scholes pricing.
+- Statistical tests for convergence orders, BM/GBM/OU moments and Black–Scholes pricing.

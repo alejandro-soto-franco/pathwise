@@ -2,7 +2,7 @@
 name = "pathwise-py"
 version.workspace = true
 edition.workspace = true
-publish = false  # cdylib Python extension; distributed via PyPI as pathwise-sde, not crates.io
+publish = false  # cdylib Python extension; distributed on PyPI as pathwise-sde
 
 [lib]
 name = "pathwise"

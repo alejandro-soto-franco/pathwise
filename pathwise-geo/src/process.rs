@@ -26,7 +26,7 @@ where
     )
 }
 
-/// Ornstein-Uhlenbeck process on a manifold with caller-supplied diffusion field.
+/// Ornstein–Uhlenbeck process on a manifold with caller-supplied diffusion field.
 ///
 /// Drift: `kappa * log_x(mu_point)`, the Riemannian log towards `mu_point` scaled by `kappa`.
 /// Returns zero tangent on failure (when x == mu_point or log fails at cut locus).

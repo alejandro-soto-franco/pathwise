@@ -178,7 +178,7 @@ pub fn gbm(_py: Python<'_>, mu: f64, sigma: f64) -> PySDE {
     }
 }
 
-/// Ornstein-Uhlenbeck: dX = theta*(mu - X) dt + sigma dW
+/// Ornstein–Uhlenbeck: dX = theta*(mu - X) dt + sigma dW
 #[pyfunction]
 pub fn ou(_py: Python<'_>, theta: f64, mu: f64, sigma: f64) -> PySDE {
     PySDE {
@@ -194,7 +194,7 @@ pub fn sde(_py: Python<'_>, drift: PyObject, diffusion: PyObject) -> PySDE {
     }
 }
 
-/// Cox-Ingersoll-Ross: dX = kappa*(theta - X) dt + sigma*sqrt(X) dW
+/// Cox–Ingersoll–Ross: dX = kappa*(theta - X) dt + sigma*sqrt(X) dW
 ///
 /// Requires strict Feller condition: 2*kappa*theta > sigma^2.
 /// Raises ValueError if the condition is violated.
@@ -229,7 +229,7 @@ pub fn heston(mu: f64, kappa: f64, theta: f64, xi: f64, rho: f64) -> PySDE {
     }
 }
 
-/// Correlated Ornstein-Uhlenbeck: dX = theta*(mu - X) dt + Sigma^(1/2) dW
+/// Correlated Ornstein–Uhlenbeck: dX = theta*(mu - X) dt + Sigma^(1/2) dW
 ///
 /// `mu` must be a list of length N; `sigma_flat` must be a flattened N×N covariance matrix
 /// (row-major, length N*N).

@@ -7,7 +7,7 @@ Coverage:
   3. BM increment distribution (KS test vs N(0, dt))
   4. BM quadratic variation convergence to T
   5. GBM log-normality of terminal values
-  6. GBM European call vs Black-Scholes
+  6. GBM European call vs Black–Scholes
   7. OU conditional mean and variance vs analytic formulas
   8. OU autocorrelation decay: Corr(X_t, X_{t+h}) = exp(-theta*h)
   9. Cross-path independence: correlation between distinct paths ~ 0
@@ -198,7 +198,7 @@ def test_bm_increments_are_normal():
     paths = pw.simulate(pw.bm(), pw.euler(),
                         n_paths=n_paths, n_steps=n_steps, t1=t1, x0=0.0)
     increments = np.diff(paths, axis=1).ravel()
-    # Frozen distribution rather than the name-and-args form: recent scipy
+    # Use a frozen distribution. With the name-and-args form recent scipy
     # dispatches ("norm", args) onto the ndtr ufunc, which accepts no loc or
     # scale and raises a TypeError.
     ks_stat, p_value = stats.kstest(increments, stats.norm(0, math.sqrt(dt)).cdf)
@@ -260,7 +260,7 @@ def test_gbm_terminal_is_lognormal():
 
 
 # ---------------------------------------------------------------------------
-# 6. GBM European call vs Black-Scholes
+# 6. GBM European call vs Black–Scholes
 # ---------------------------------------------------------------------------
 
 def test_gbm_call_option_matches_black_scholes():

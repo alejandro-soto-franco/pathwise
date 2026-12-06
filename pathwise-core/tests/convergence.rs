@@ -87,7 +87,7 @@ where
         // Seeding scheme for strong-error common-noise tests: use XOR of path index with constant.
         // This differs from simulate.rs's splitmix64 scheme intentionally. Strong convergence
         // measures relative error across scheme variants using identical Brownian paths;
-        // only consistency within this test matters, not distributional equivalence with simulate().
+        // only consistency within this test matters; equivalence in distribution with simulate() is not needed.
         let mut rng = rand::rngs::SmallRng::seed_from_u64((i as u64) ^ 0xDEAD_BEEF_CAFE);
         let dw: Vec<f64> = (0..n_steps)
             .map(|_| normal.sample(&mut rng) * sqrt_dt)
@@ -103,7 +103,7 @@ where
 // Strong convergence tests
 // ---------------------------------------------------------------------------
 
-/// Euler-Maruyama on GBM: strong order ≈ 0.5 via common-noise log-log regression.
+/// Euler–Maruyama on GBM: strong order ≈ 0.5 via common-noise log-log regression.
 #[test]
 fn euler_strong_order_on_gbm() {
     let (mu, sigma, x0, t1) = (0.05_f64, 0.3_f64, 1.0_f64, 1.0_f64);

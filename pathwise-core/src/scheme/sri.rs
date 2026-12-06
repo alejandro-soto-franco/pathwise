@@ -3,7 +3,7 @@ use super::Scheme;
 use crate::process::markov::Drift;
 use crate::state::{Diffusion, Increment};
 
-/// Kloeden-Platen strong order 1.5 Taylor scheme for scalar autonomous SDEs.
+/// Kloeden–Platen strong order 1.5 Taylor scheme for scalar autonomous SDEs.
 ///
 /// For the Ito SDE `dX = f(X) dt + g(X) dW`, the step is:
 ///

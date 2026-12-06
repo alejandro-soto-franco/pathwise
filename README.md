@@ -12,7 +12,7 @@ SDE simulation with a Rust core and a Python API.
 
 `pathwise` simulates SDEs from Python on a Rust core. Paths are NumPy arrays of shape `(n_paths, n_steps+1)` for scalar processes and `(n_paths, n_steps+1, N)` for N-dimensional processes. The built-in processes (bm, gbm, ou, cir, heston, corr_ou) run in parallel under Rayon with the GIL released. Custom Python callables run serially.
 
-The schemes are Euler-Maruyama, Milstein and the strong-order 1.5 Taylor scheme (SRI). The `pathwise-geo` crate adds geodesic SDE simulation on Riemannian manifolds.
+The schemes are Euler–Maruyama, Milstein and the strong-order 1.5 Taylor scheme (SRI). The `pathwise-geo` crate adds geodesic SDE simulation on Riemannian manifolds.
 
 ## Install
 
@@ -34,7 +34,7 @@ uv run maturin develop
 ```python
 import pathwise as pw
 
-# 10,000 GBM paths, 252 daily steps, Euler-Maruyama
+# 10,000 GBM paths, 252 daily steps, Euler–Maruyama
 paths = pw.simulate(
     pw.gbm(mu=0.05, sigma=0.2),
     scheme=pw.euler(),
@@ -55,7 +55,7 @@ paths = pw.simulate(
     x0=1.0,
 )
 
-# SRI scheme (strong order 1.5, Kloeden-Platen Taylor 1.5)
+# SRI scheme (strong order 1.5, Kloeden–Platen Taylor 1.5)
 paths = pw.simulate(
     pw.gbm(0.05, 0.2),
     pw.sri(),
@@ -65,7 +65,7 @@ paths = pw.simulate(
     x0=1.0,
 )
 
-# Cox-Ingersoll-Ross (needs the Feller condition 2*kappa*theta > sigma^2)
+# Cox–Ingersoll–Ross (needs the Feller condition 2*kappa*theta > sigma^2)
 paths = pw.simulate(
     pw.cir(kappa=1.0, theta=0.04, sigma=0.1),
     pw.euler(),
@@ -98,8 +98,8 @@ variance  = paths[:, :, 1]
 |----------|-----|-------|
 | `pw.bm()` | $dX = dW$ | Brownian motion |
 | `pw.gbm(mu, sigma)` | $dX = \mu Xdt + \sigma X dW$ | Geometric Brownian motion |
-| `pw.ou(theta, mu, sigma)` | $dX = \theta(\mu - X) dt + \sigma\,dW$ | Ornstein-Uhlenbeck |
-| `pw.cir(kappa, theta, sigma)` | $dX = \kappa(\theta - X) dt + \sigma\sqrt{X}dW$ | Cox-Ingersoll-Ross; raises `ValueError` if Feller violated |
+| `pw.ou(theta, mu, sigma)` | $dX = \theta(\mu - X) dt + \sigma\,dW$ | Ornstein–Uhlenbeck |
+| `pw.cir(kappa, theta, sigma)` | $dX = \kappa(\theta - X) dt + \sigma\sqrt{X}dW$ | Cox–Ingersoll–Ross; raises `ValueError` if Feller violated |
 | `pw.heston(mu, kappa, theta, xi, rho)` | coupled log-price + CIR variance | Returns `(n_paths, n_steps+1, 2)` array |
 | `pw.corr_ou(theta, mu_vec, sigma_flat)` | N-dim correlated OU | `mu_vec`: list of length N; `sigma_flat`: flattened N×N covariance; Python bindings: N=2 only |
 | `pw.sde(drift, diffusion)` | $dX = f(X,t)dt + g(X,t) dW$ | Custom Python callables, runs serially |
@@ -108,9 +108,9 @@ variance  = paths[:, :, 1]
 
 | Function | Strong order | Weak order | Notes |
 |----------|:---:|:---:|-------|
-| `pw.euler()` | $\tfrac{1}{2}$ | $1$ | Euler-Maruyama |
+| `pw.euler()` | $\tfrac{1}{2}$ | $1$ | Euler–Maruyama |
 | `pw.milstein()` | $1$ | $1$ | Requires diffusion gradient |
-| `pw.sri()` | $\tfrac{3}{2}$ | $2$ | Kloeden-Platen Taylor 1.5; not supported for Heston or CorrOU |
+| `pw.sri()` | $\tfrac{3}{2}$ | $2$ | Kloeden–Platen Taylor 1.5; not supported for Heston or CorrOU |
 
 ### simulate
 
@@ -156,10 +156,10 @@ The test suite checks convergence orders against analytic benchmarks:
 - GBM mean/variance match $\mathbb{E}[X_T] = x_0 e^{\mu T}$ and the exact second moment formula
 - OU conditional moments match analytic formulas
 - CIR paths are non-negative and match the closed-form moments
-- BM increments pass Kolmogorov-Smirnov normality test ($\mathcal{N}(0, \Delta t)$)
+- BM increments pass Kolmogorov–Smirnov normality test ($\mathcal{N}(0, \Delta t)$)
 - BM quadratic variation converges to $T$
 - $\log X_T$ of GBM passes a KS test for normality
-- European call price matches Black-Scholes within 1%
+- European call price matches Black–Scholes within 1%
 
 Run the full suite:
 

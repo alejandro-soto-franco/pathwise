@@ -2,14 +2,14 @@ use crate::sde::ManifoldSDE;
 use cartan_core::Manifold;
 use pathwise_core::state::Increment;
 
-/// Geodesic Euler-Maruyama on a Riemannian manifold.
+/// Geodesic Euler–Maruyama on a Riemannian manifold.
 /// x_{n+1} = Exp_{x_n}( f(x_n,t)*dt + g(x_n,t)*dW )
 /// Strong order 0.5. Keeps state exactly on the manifold by using the
 /// Riemannian exponential map after each step.
 pub struct GeodesicEuler;
 
 impl GeodesicEuler {
-    /// Advance x by one step of geodesic Euler-Maruyama.
+    /// Advance x by one step of geodesic Euler–Maruyama.
     ///
     /// Computes the tangent displacement f(x,t)*dt + g(x,t)*dW and
     /// maps it back to the manifold via Exp_x. Since all v0.1 cartan

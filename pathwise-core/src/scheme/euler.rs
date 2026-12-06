@@ -4,7 +4,7 @@ use crate::state::{Diffusion, Increment, NoiseIncrement, State};
 
 pub struct EulerMaruyama;
 
-/// Generic Euler-Maruyama: works for any State S with Noise = S.
+/// Generic Euler–Maruyama: works for any State S with Noise = S.
 /// x_{n+1} = x_n + f(x_n, t)*dt + g(x_n, t)*dW
 impl<S: State + NoiseIncrement> Scheme<S> for EulerMaruyama {
     type Noise = S;

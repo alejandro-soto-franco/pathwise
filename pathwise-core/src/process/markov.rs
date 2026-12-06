@@ -74,7 +74,7 @@ pub fn gbm(mu: f64, sigma: f64) -> SDE<f64, impl Drift<f64>, impl Diffusion<f64,
     )
 }
 
-/// Ornstein-Uhlenbeck: dX = theta*(mu - X) dt + sigma dW
+/// Ornstein–Uhlenbeck: dX = theta*(mu - X) dt + sigma dW
 ///
 /// # Example
 ///
@@ -94,7 +94,7 @@ pub fn ou(theta: f64, mu: f64, sigma: f64) -> SDE<f64, impl Drift<f64>, impl Dif
     )
 }
 
-/// Cox-Ingersoll-Ross: dX = kappa*(theta - X) dt + sigma*sqrt(X) dW
+/// Cox–Ingersoll–Ross: dX = kappa*(theta - X) dt + sigma*sqrt(X) dW
 ///
 /// Requires `kappa > 0`, `theta > 0`, `sigma > 0`.
 /// Strict Feller condition: `2*kappa*theta > sigma^2`. Returns `Err(FellerViolation)` if not met.
@@ -204,7 +204,7 @@ pub fn heston(
     )
 }
 
-/// Correlated Ornstein-Uhlenbeck diffusion via Cholesky factor.
+/// Correlated Ornstein–Uhlenbeck diffusion via Cholesky factor.
 /// apply: L * dW where L = chol(Sigma)
 pub struct CorrOuDiffusion<const N: usize> {
     l: nalgebra::SMatrix<f64, N, N>,
@@ -223,7 +223,7 @@ impl<const N: usize> crate::state::Diffusion<nalgebra::SVector<f64, N>, nalgebra
     }
 }
 
-/// N-dimensional correlated Ornstein-Uhlenbeck process.
+/// N-dimensional correlated Ornstein–Uhlenbeck process.
 /// dX = theta*(mu - X) dt + L dW  where L = chol(Sigma)
 ///
 /// Returns `Err(DimensionMismatch)` if sigma_mat Cholesky fails (not positive-definite).
